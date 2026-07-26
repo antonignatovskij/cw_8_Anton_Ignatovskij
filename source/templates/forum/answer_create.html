@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block nav %}
+{% endblock %}
+
+{% block content %}
+<div class="card-body p-4">
+    {% include "partial/form.html" with form_title="ответить" btn_txt="сохранить" %}
+</div>
+{% endblock %}

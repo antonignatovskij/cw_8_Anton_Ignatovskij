@@ -1,25 +1,36 @@
 from django.conf import settings
 from django.db import models
 
-
-def get_post_image_path(instance, filename):
-    return f'posts/{instance.author.username}/{filename}'
-
-
 class Topic(models.Model):
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='Topic',
+        related_name='topic',
         verbose_name='Автор',
-    )
-    image = models.ImageField(
-        upload_to=get_post_image_path,
-        verbose_name='Изображение'
     )
     description = models.TextField(
         null=False,
         blank=False,
         verbose_name="Описание"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class Answer(models.Model):
+    topic = models.ForeignKey(
+        Topic,
+        on_delete=models.CASCADE,
+        related_name='answers',
+        verbose_name='топик',
+    )
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='answers',
+        verbose_name='автор',
+    )
+    title = models.TextField(
+        null=False,
+        blank=False,
+        verbose_name="ответ"
     )
     created_at = models.DateTimeField(auto_now_add=True)

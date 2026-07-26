@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block nav %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <div class="d-flex align-items-center mb-3">
+                <img src="{{ topic.author.avatar.url }}" class="rounded-circle me-3" width="60" height="60" alt="Аватар">
+                <div>
+                    <strong>{{ topic.author.username }}</strong><br>
+                    <small class="text-muted">
+                        {{ topic.created_at|date:"d.m.Y H:i" }}
+                    </small>
+                </div>
+            </div>
+            <p>{{ topic.description }}</p>
+            <div class="mt-4">
+                {% if request.user.is_authenticated %}
+                    <form method="post" action="{% url 'forum_app:answer_create' topic.pk %}" class="mb-3">
+                        {% csrf_token %}
+                        <textarea class="form-control mb-2" name="title" rows="3" placeholder="Введите ответ" required></textarea>
+                        <button class="btn btn-secondary" type="submit">Отправить</button>
+                    </form>
+                {% endif %}
+                {% if request.user == topic.author %}
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-dark btn-sm" href="{% url 'forum_app:update' topic.pk %}">Редактировать</a>
+                        <button class="btn btn-dark btn-sm" data-bs-target="#exampleModal" data-bs-toggle="modal" type="button">Удалить</button>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <h4>Ответы</h4>
+
+    {% for answer in topic.answers.all %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-2">
+                    <img src="{{ answer.author.avatar.url }}" class="rounded-circle me-2" width="40" height="40" alt="Аватар">
+                    <div>
+                        <strong>{{ answer.author.username }}</strong><br>
+                        <small class="text-muted">
+                            {{ answer.created_at|date:"d.m.Y H:i" }}
+                        </small>
+                    </div>
+                </div>
+                {{ answer.title }}
+                <div>
+                    {% if request.user == answer.author %}
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-dark btn-sm" href="{% url 'forum_app:answer_update' answer.pk %}">Редактировать</a>
+                        <button class="btn btn-dark btn-sm" data-bs-target="#commentModal{{ answer.pk }}" data-bs-toggle="modal" type="button">Удалить</button>
+                    </div>
+                {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="commentModal{{ answer.pk }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Удалить ответ</h5>
+                        <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Вы точно хотите удалить ответ?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-warning" data-bs-dismiss="modal" type="button">
+                            Отмена
+                        </button>
+                        <form method="post" action="{% url 'forum_app:answer_delete' answer.pk %}">
+                            {% csrf_token %}
+                            <button class="btn btn-danger" type="submit">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Ответов пока нет.</p>
+    {% endfor %}
+</div>
+
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="exampleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Удалить тему</h1>
+                <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+            </div>
+            <div class="modal-body">
+                <p>Вы точно хотите удалить тему?</p>
+                <form action="{% url 'forum_app:delete' topic.pk %}" id="delete-form" method="post">{% csrf_token %}</form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" data-bs-dismiss="modal" type="button">Отмена</button>
+                <button class="btn btn-danger" form="delete-form" type="submit">Удалить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
