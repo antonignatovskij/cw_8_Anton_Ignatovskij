@@ -40,9 +40,9 @@ INSTALLED_APPS = [
 
     'forum_app',
     'accounts',
-
-    'django-bootstrap5',
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
