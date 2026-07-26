@@ -9,6 +9,9 @@ class TopicListView(ListView):
     model = Topic
     context_object_name = 'topics'
 
+    def get_queryset(self):
+        return Topic.objects.order_by("-created_at")
+
 class TopicCreateView(LoginRequiredMixin, CreateView):
     model = Topic
     template_name = 'forum/topic_create.html'
