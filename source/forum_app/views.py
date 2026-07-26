@@ -1,3 +1,21 @@
-from django.shortcuts import render
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import redirect
+from django.views.generic import ListView, CreateView
+from forum_app.models import Topic
+from forum_app.forms import TopicForm
 
-# Create your views here.
+class TopicListView(ListView):
+    template_name = 'forum/index.html'
+    model = Topic
+    context_object_name = 'topics'
+
+class TopicCreateView(LoginRequiredMixin, CreateView):
+    model = Topic
+    template_name = 'forum/topic_create.html'
+    form_class = TopicForm
+
+    def form_valid(self, form):
+        topic = form.save(commit=False)
+        topic.author = self.request.user
+        topic.save()
+        return redirect("forum_app:topic_list")
