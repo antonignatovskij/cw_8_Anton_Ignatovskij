@@ -11,7 +11,7 @@
             {{ topic.created_at|date:"d.m.Y" }}
         </div>
         <div class="col-md-3">
-            <a href="#" class="text-decoration-none">
+            <a href="{% url 'accounts:detail' topic.author.pk %}" class="text-decoration-none">
                 {{ topic.author.username }}
             </a>
         </div>
@@ -30,5 +30,9 @@
 <div class="alert alert-info text-center rounded-4 shadow-sm">
     Пока нет тем
 </div>
+{% endif %}
+
+{% if is_paginated %}
+     {% include 'partial/pagination.html' %}
 {% endif %}
 

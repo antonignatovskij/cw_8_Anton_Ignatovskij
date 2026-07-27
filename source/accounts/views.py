@@ -4,7 +4,7 @@ from django.core.paginator import Paginator
 from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse
 from django.views import View
-from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from django.views.generic import CreateView, DetailView, ListView, UpdateView, DeleteView
 
 from django.db.models import Q
 
@@ -25,4 +25,21 @@ class RegisterView(CreateView):
 
     def get_success_url(self):
         return reverse('forum_app:topic_list')
+
+class UserDetailView(LoginRequiredMixin, DetailView):
+    model = User
+    template_name = 'accounts/user_detail.html'
+    context_object_name = 'profile'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        publications = context["profile"].topic.order_by('-created_at')
+        paginator = Paginator(publications, 5)
+        page_number = self.request.GET.get('page', 1)
+        page = paginator.get_page(page_number)
+        context['page_obj'] = page
+        context['topics'] = page.object_list
+        context['is_paginated'] = page.has_other_pages()
+        return context
 

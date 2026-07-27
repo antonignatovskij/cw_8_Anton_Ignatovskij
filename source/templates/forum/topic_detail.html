@@ -11,9 +11,14 @@
         <div class="card-body">
 
             <div class="d-flex align-items-center mb-3">
-                <img src="{{ topic.author.avatar.url }}" class="rounded-circle me-3" width="60" height="60" alt="Аватар">
+                <a href="{% url 'accounts:detail' topic.author.pk %}">
+                    <img src="{{ topic.author.avatar.url }}" class="rounded-circle me-3" width="60" height="60" alt="Аватар">
+                </a>
                 <div>
-                    <strong>{{ topic.author.username }}</strong><br>
+                    <a href="{% url 'accounts:detail' topic.author.pk %}" class="text-decoration-none text-dark">
+                        <strong>{{ topic.author.username }}</strong><br>
+                    </a>
+
                     <small class="text-muted">
                         {{ topic.created_at|date:"d.m.Y H:i" }}
                     </small>
@@ -44,9 +49,15 @@
         <div class="card mb-2">
             <div class="card-body">
                 <div class="d-flex align-items-center mb-2">
-                    <img src="{{ answer.author.avatar.url }}" class="rounded-circle me-2" width="40" height="40" alt="Аватар">
+                    <a href="{% url 'accounts:detail' topic.author.pk %}">
+                        <img src="{{ answer.author.avatar.url }}" class="rounded-circle me-2" width="40" height="40" alt="Аватар">
+                    </a>
+
                     <div>
-                        <strong>{{ answer.author.username }}</strong><br>
+                        <a href="{% url 'accounts:detail' topic.author.pk %}" class="text-decoration-none text-dark">
+                            <strong>{{ answer.author.username }}</strong><br>
+                        </a>
+
 
                         <small class="text-muted">
                             {{ answer.created_at|date:"d.m.Y H:i" }}
