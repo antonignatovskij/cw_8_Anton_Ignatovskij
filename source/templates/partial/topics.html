@@ -1,29 +1,41 @@
 {% if topics %}
-<div class="container mt-4">
-    {% for topic in topics %}
+<div class="card container mt-4">
     <div class="row py-3 border-bottom align-items-center">
         <div class="col-md-5">
-            <a href="{% url 'forum_app:detail' topic.pk %}" class="text-decoration-none fw-semibold">
-                {{ topic.description|truncatechars:50 }}
-            </a>
+                Тема:
         </div>
-        <div class="col-md-2 text-muted">
-            {{ topic.created_at|date:"d.m.Y" }}
+        <div class="col-md-2">
+            Добавлено
         </div>
         <div class="col-md-3">
-            <a href="{% url 'accounts:detail' topic.author.pk %}" class="text-decoration-none">
-                {{ topic.author.username }}
-            </a>
+            Создал
         </div>
         <div class="col-md-2 text-end">
-            ответов:
-            {% if topic.answers %}
-                {{ topic.answers.count }}
-            {% else %}
-                0
-            {% endif %}
+            Ответов в теме
         </div>
     </div>
+    {% for topic in topics %}
+        <a href="{% url 'forum_app:detail' topic.pk %}" class="text-decoration-none">
+            <div class="row py-3 border-bottom align-items-center">
+                <div class="col-md-5">
+                    {{ topic.description|truncatechars:50 }}
+                </div>
+                <div class="col-md-2 text-muted">
+                    {{ topic.created_at|date:"d.m.Y" }}
+                </div>
+                <div class="col-md-3">
+                    {{ topic.author.username }}
+                </div>
+                <div class="col-md-2 text-end">
+                    ответов:
+                    {% if topic.answers %}
+                        {{ topic.answers.count }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </div>
+            </div>
+        </a>
     {% endfor %}
 </div>
 {% else %}

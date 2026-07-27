@@ -10,7 +10,8 @@ class TopicListView(ListView):
     template_name = 'forum/index.html'
     model = Topic
     context_object_name = 'topics'
-    paginate_by = 2
+    paginate_by = 6
+    paginate_orphans = 2
 
     def get_queryset(self):
         return Topic.objects.order_by("-created_at")

@@ -9,6 +9,7 @@ class Topic(models.Model):
         verbose_name='Автор',
     )
     description = models.TextField(
+        max_length=500,
         null=False,
         blank=False,
         verbose_name="Описание"
@@ -29,6 +30,7 @@ class Answer(models.Model):
         verbose_name='автор',
     )
     title = models.TextField(
+        max_length=900,
         null=False,
         blank=False,
         verbose_name="ответ"

@@ -23,23 +23,26 @@
                         {{ topic.created_at|date:"d.m.Y H:i" }}
                     </small>
                 </div>
-            </div>
-            <p>{{ topic.description }}</p>
-            <div class="mt-4">
-                {% if request.user.is_authenticated %}
-                    <form method="post" action="{% url 'forum_app:answer_create' topic.pk %}" class="mb-3">
-                        {% csrf_token %}
-                        <textarea class="form-control mb-2" name="title" rows="3" placeholder="Введите ответ" required></textarea>
-                        <button class="btn btn-secondary" type="submit">Отправить</button>
-                    </form>
-                {% endif %}
                 {% if request.user == topic.author or perms.forum_app.change_topic %}
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 ms-auto">
                         <a class="btn btn-outline-dark btn-sm" href="{% url 'forum_app:update' topic.pk %}">Редактировать</a>
                         {% if request.user == topic.author or perms.forum_app.delete_topic %}
                             <button class="btn btn-dark btn-sm" data-bs-target="#exampleModal" data-bs-toggle="modal" type="button">Удалить</button>
                         {% endif %}
                     </div>
+                {% endif %}
+            </div>
+            <hr>
+            <p>{{ topic.description }}</p>
+
+            <div class="mt-5">
+                {% if request.user.is_authenticated %}
+                    <form method="post" action="{% url 'forum_app:answer_create' topic.pk %}"">
+                        {% csrf_token %}
+                        <button class="btn btn-secondary" type="submit">Отправить</button>
+                        <textarea class="form-control mb-2 mt-2" name="title" rows="3" placeholder="Введите ответ" required></textarea>
+
+                    </form>
                 {% endif %}
             </div>
         </div>
@@ -70,7 +73,8 @@
                         </small>
                     </div>
                 </div>
-                {{ answer.title }}
+                <hr>
+                    <p class="pb-3">{{ answer.title }}</p>
                 <div>
                     {% if request.user == answer.author or perms.forum_app.change_answer %}
                         <div class="d-flex gap-2">
