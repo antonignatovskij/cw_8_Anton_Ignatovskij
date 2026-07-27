@@ -40,15 +40,20 @@
 
     <h4>Ответы</h4>
 
-    {% for answer in topic.answers.all %}
+    {% for answer in answers %}
         <div class="card mb-2">
             <div class="card-body">
                 <div class="d-flex align-items-center mb-2">
                     <img src="{{ answer.author.avatar.url }}" class="rounded-circle me-2" width="40" height="40" alt="Аватар">
                     <div>
                         <strong>{{ answer.author.username }}</strong><br>
+
                         <small class="text-muted">
                             {{ answer.created_at|date:"d.m.Y H:i" }}
+                        </small>
+                        <small class="text-muted  ms-3">
+                            Всего ответил:
+                            {{ answer.author.answers.count }}
                         </small>
                     </div>
                 </div>
@@ -88,6 +93,9 @@
     {% empty %}
         <p>Ответов пока нет.</p>
     {% endfor %}
+    {% if is_paginated %}
+         {% include 'partial/pagination.html' %}
+    {% endif %}
 </div>
 
 <div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="exampleModal" tabindex="-1">

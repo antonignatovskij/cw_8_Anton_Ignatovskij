@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.paginator import Paginator
 from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
@@ -9,6 +10,7 @@ class TopicListView(ListView):
     template_name = 'forum/index.html'
     model = Topic
     context_object_name = 'topics'
+    paginate_by = 2
 
     def get_queryset(self):
         return Topic.objects.order_by("-created_at")
@@ -31,7 +33,13 @@ class TopicDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["answers"] = self.object.answers.all()
+        answers = self.object.answers.all().order_by("-created_at")
+        paginator = Paginator(answers, 4)
+        page_number = self.request.GET.get("page")
+        page_obj = paginator.get_page(page_number)
+        context["answers"] = page_obj
+        context["page_obj"] = page_obj
+        context["is_paginated"] = page_obj.has_other_pages()
         return context
 
 class TopicUpdateView(LoginRequiredMixin, UpdateView):

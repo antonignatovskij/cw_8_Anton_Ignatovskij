@@ -1,0 +1,109 @@
+[
+{
+  "model": "forum_app.topic",
+  "pk": 6,
+  "fields": {
+    "author": 2,
+    "description": "sdasdфыв",
+    "created_at": "2026-07-26T23:45:55.725Z"
+  }
+},
+{
+  "model": "forum_app.topic",
+  "pk": 7,
+  "fields": {
+    "author": 2,
+    "description": "asdasd",
+    "created_at": "2026-07-27T00:26:11.554Z"
+  }
+},
+{
+  "model": "forum_app.topic",
+  "pk": 8,
+  "fields": {
+    "author": 2,
+    "description": "adsasddas",
+    "created_at": "2026-07-27T00:26:14.066Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 15,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "1",
+    "created_at": "2026-07-26T23:49:28.493Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 17,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "asdsad",
+    "created_at": "2026-07-26T23:52:14.316Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 18,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "asdsdaasd",
+    "created_at": "2026-07-26T23:52:17.946Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 19,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "adadd",
+    "created_at": "2026-07-26T23:52:20.214Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 20,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "asd",
+    "created_at": "2026-07-26T23:52:25.881Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 21,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "ads",
+    "created_at": "2026-07-26T23:52:27.812Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 22,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "adsdsa",
+    "created_at": "2026-07-26T23:52:29.629Z"
+  }
+},
+{
+  "model": "forum_app.answer",
+  "pk": 23,
+  "fields": {
+    "topic": 6,
+    "author": 2,
+    "title": "asd",
+    "created_at": "2026-07-26T23:53:50.899Z"
+  }
+}
+]
