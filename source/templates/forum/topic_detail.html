@@ -33,10 +33,12 @@
                         <button class="btn btn-secondary" type="submit">Отправить</button>
                     </form>
                 {% endif %}
-                {% if request.user == topic.author %}
+                {% if request.user == topic.author or perms.forum_app.change_topic %}
                     <div class="d-flex gap-2">
                         <a class="btn btn-outline-dark btn-sm" href="{% url 'forum_app:update' topic.pk %}">Редактировать</a>
-                        <button class="btn btn-dark btn-sm" data-bs-target="#exampleModal" data-bs-toggle="modal" type="button">Удалить</button>
+                        {% if request.user == topic.author or perms.forum_app.delete_topic %}
+                            <button class="btn btn-dark btn-sm" data-bs-target="#exampleModal" data-bs-toggle="modal" type="button">Удалить</button>
+                        {% endif %}
                     </div>
                 {% endif %}
             </div>
@@ -70,12 +72,14 @@
                 </div>
                 {{ answer.title }}
                 <div>
-                    {% if request.user == answer.author %}
-                    <div class="d-flex gap-2">
-                        <a class="btn btn-outline-dark btn-sm" href="{% url 'forum_app:answer_update' answer.pk %}">Редактировать</a>
-                        <button class="btn btn-dark btn-sm" data-bs-target="#commentModal{{ answer.pk }}" data-bs-toggle="modal" type="button">Удалить</button>
-                    </div>
-                {% endif %}
+                    {% if request.user == answer.author or perms.forum_app.change_answer %}
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-outline-dark btn-sm" href="{% url 'forum_app:answer_update' answer.pk %}">Редактировать</a>
+                            {% if request.user == answer.author or perms.forum_app.delete_answer %}
+                                <button class="btn btn-dark btn-sm" data-bs-target="#commentModal{{ answer.pk }}" data-bs-toggle="modal" type="button">Удалить</button>
+                            {% endif %}
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         </div>

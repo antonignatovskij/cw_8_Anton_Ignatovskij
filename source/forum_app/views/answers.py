@@ -1,4 +1,4 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse_lazy, reverse
 from django.views.generic import ListView, CreateView, DeleteView, UpdateView
@@ -22,6 +22,7 @@ class AnswerCreateView(LoginRequiredMixin, CreateView):
 
 class AnswerDeleteView(LoginRequiredMixin, DeleteView):
     model = Answer
+    permission_required = 'forum_app.delete_answer'
 
     def get_success_url(self):
         return reverse('forum_app:detail',kwargs={'pk': self.object.topic.pk})
@@ -32,6 +33,7 @@ class AnswerUpdateView(LoginRequiredMixin, UpdateView):
     model = Answer
     form_class = AnswerForm
     context_object_name = 'answer'
+
 
     def get_success_url(self):
         return reverse('forum_app:detail',kwargs={'pk': self.object.topic.pk})

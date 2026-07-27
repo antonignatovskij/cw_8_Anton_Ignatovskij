@@ -1,4 +1,4 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.paginator import Paginator
 from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
@@ -42,7 +42,7 @@ class TopicDetailView(DetailView):
         context["is_paginated"] = page_obj.has_other_pages()
         return context
 
-class TopicUpdateView(LoginRequiredMixin, UpdateView):
+class TopicUpdateView( LoginRequiredMixin, UpdateView):
     model = Topic
     template_name = 'forum/topic_update.html'
     form_class = TopicForm
